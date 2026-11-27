@@ -69,7 +69,7 @@ pre{position:relative;margin:0;padding:16px;overflow-x:auto;background:#f6f6f6;b
 
 <section>
   <h2>TL;DR</h2>
-  <p class="tldr">VLMs answer spatial questions far more accurately when they are told where the objects are. We build such a list of objects and their metric 3D boxes from images alone, with off-the-shelf models, once per scene and before any question is known.</p>
+  <p class="tldr">VLMs misjudge distances and sizes in video. Add the true list of objects and their 3D boxes, and Gemini 3.8 Flash jumps from 68.6% to 94.8% on a VSI-Bench sample. We build such a list from the video alone, and it makes every frontier VLM we tested better at spatial questions, with no fine-tuning. Extra objects in the list barely matter; missing the one a question asks about does.</p>
 </section>
 
 <section>
