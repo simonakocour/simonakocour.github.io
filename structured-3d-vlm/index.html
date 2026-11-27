@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Structured 3D Scene Representations Improve VLM Spatial Reasoning</title>
+<meta name="description" content="A list of the objects in a scene with their metric 3D boxes, built from images with off-the-shelf models, improves the spatial reasoning of vision-language models without fine-tuning.">
+<style>
+:root{--bg:#fff;--ink:#111;--body:#333;--mute:#666;--rule:#e5e5e5;--link:#1a5fb4}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--body);font:17px/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+.page{max-width:860px;margin:0 auto;padding:40px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px))}
+header{text-align:center}
+h1{margin:0 0 20px;font-size:clamp(28px,4.4vw,40px);line-height:1.15;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.authors{margin:0 0 6px;font-size:18px;color:var(--ink)}
+.authors span{white-space:nowrap;margin:0 8px}
+.affil{margin:0;font-size:15px;line-height:1.55;color:var(--mute)}
+.affil span{display:inline-block;margin:0 8px}
+.visit{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 36px;margin:26px 0 0;padding:0;list-style:none}
+.links a,.links .soon{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:64px;font-size:16px;font-weight:600;color:var(--ink)}
+.links svg{width:44px;height:44px;stroke:currentColor;fill:none;stroke-width:1.6}
+.links .soon{color:#999;cursor:default}
+.links .soon small{font-weight:400;font-size:13px;margin-top:-4px}
+section{margin-top:40px}
+h2{margin:0 0 10px;font-size:24px;line-height:1.25;font-weight:700;color:var(--ink)}
+p{margin:0 0 12px}
+.tldr{font-size:19px;line-height:1.55;color:var(--ink)}
+.just{text-align:justify;hyphens:auto}
+figure{margin:16px 0 0}
+figure img{display:block;width:100%;height:auto;cursor:zoom-in}
+figcaption{margin-top:8px;font-size:15px;line-height:1.55;color:var(--mute)}
+figcaption b{color:var(--body)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{border-bottom:2px solid var(--ink);color:var(--ink);font-weight:600}
+td b{color:var(--ink)}
+pre{position:relative;margin:0;padding:16px;overflow-x:auto;background:#f6f6f6;border:1px solid var(--rule);font:14px/1.55 Menlo,Consolas,monospace;color:var(--ink)}
+.copy{position:absolute;top:8px;right:8px;padding:4px 10px;border:1px solid #ccc;background:#fff;font:13px "Helvetica Neue",Arial,sans-serif;color:var(--body);cursor:pointer}
+.dash{border:1px dashed #999;padding:0 4px;color:var(--mute)}
+.box{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;background:rgba(0,0,0,.86)}
+.box .frame{max-width:100%;max-height:calc(100vh - 110px);overflow:auto}
+.box img{display:block;max-width:94vw;max-height:calc(100vh - 110px);background:#fff;cursor:zoom-in}
+.box.full img{max-width:none;max-height:none;cursor:zoom-out}
+.box p{max-width:860px;margin:0;font-size:14px;line-height:1.5;color:#ddd;text-align:center}
+.box button{position:absolute;top:12px;right:16px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:24px;cursor:pointer}
+@media(max-width:600px){.just{text-align:left}.links{gap:8px 22px}.links svg{width:38px;height:38px}table{font-size:13px}th,td{padding:6px 4px}th{white-space:normal}}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <h1>Structured 3D Scene Representations Improve VLM Spatial Reasoning</h1>
+  <p class="authors"><span>Simona Kocour<sup>1,2,3,*</sup></span> <span>Yutong Chen<sup>3</sup></span> <span>Torsten Sattler<sup>1</sup></span> <span>Sergey Prokudin<sup>3</sup></span> <span>Siyu Tang<sup>3</sup></span></p>
+  <p class="affil"><span><sup>1</sup>Czech Institute of Informatics, Robotics and Cybernetics, Czech Technical University in Prague</span> <span><sup>2</sup>Faculty of Electrical Engineering, Czech Technical University in Prague</span> <span><sup>3</sup>ETH Zurich</span></p>
+  <p class="visit"><sup>*</sup>Work done during a research visit at ETH Zurich.</p>
+  <ul class="links">
+    <li><span class="soon"><svg viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 12h7M9 15.5h7M9 19h4"/></svg>Paper<small>arXiv soon</small></span></li>
+    <li><span class="soon"><svg viewBox="0 0 24 24"><path d="M8 6 2.5 12 8 18M16 6l5.5 6L16 18M13.5 4l-3 16"/></svg>Code<small>coming soon</small></span></li>
+    <li><a href="#bibtex"><svg viewBox="0 0 24 24"><path d="M4 6h6v5c0 3-1.6 5-4.5 5.8M14 6h6v5c0 3-1.6 5-4.5 5.8"/></svg>BibTeX</a></li>
+  </ul>
+</header>
+
+<section>
+  <h2>TL;DR</h2>
+  <p class="tldr">VLMs answer spatial questions far more accurately when they are told where the objects are. We build such a list of objects and their metric 3D boxes from images alone, with off-the-shelf models, once per scene and before any question is known.</p>
+</section>
+
+<section>
+  <h2>The list must contain the objects a question asks about</h2>
+  <figure>
+    <img src="assets/teaser.webp" width="2000" height="762" alt="A VSI-Bench question about the distance between a lamp and a window, answered from the video alone, with the list of SpatialLM and with our list; right, the gain of each method over the video alone.">
+    <figcaption>Left, a VSI-Bench question answered by Gemini 3.8 Flash. From the video alone, it misjudges the distance. With the list of SpatialLM, built from the same video, it answers 0.34&#8201;m, because the list has no lamp and an enlarged window. With our list, which contains both objects with metric 3D boxes, it answers 2.11&#8201;m, close to the true 2.2&#8201;m. Right, the gain over the video alone on 800 VSI-Bench questions with the same VLM and frames (Table 4 of the paper). Our list adds the most, while the lists of ConceptGraphs, PanSt3R, 3D-MOOD and WildDet3D and the prompting methods cognitive map and TRACE add little or nothing.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Abstract</h2>
+  <p class="just">Vision-language models (VLMs) still struggle to reason about space from video, misjudging distances, sizes and directions. Yet simply telling them where objects are can make a large difference. Given the video together with a text list of the objects in the scene and their ground-truth metric 3D boxes, Gemini 3.8 Flash answers correctly 94.8% of a sample of questions from the spatial benchmark VSI-Bench, compared with 68.6% from the video alone. This 26.2-point gain shows that the VLM can use 3D geometry to answer spatial questions much more accurately than it can infer that geometry from video. The challenge is to recover such a list from images. We therefore build an object-centric 3D representation with off-the-shelf reconstruction and segmentation models, once per scene and before any question is known. Given to the VLM alongside the original frames, it significantly improves accuracy on four spatial benchmarks, without fine-tuning any model. It also improves all five frontier VLMs we tested and provides larger gains than other 3D perception methods with the same VLM. In a controlled study, we introduce one type of error at a time into ground-truth lists to see which errors matter most to the VLM. Missing an object needed to answer a question costs the VLM two thirds of what the whole list adds. In contrast, adding unrelated objects barely affects its answers, although detection metrics count each of them as an error. Our results show that conventional detection metrics do not fully reflect what matters for VLM spatial reasoning. Covering every object a question may ask about matters more than avoiding unrelated detections.</p>
+</section>
+
+<section>
+  <h2>Method</h2>
+  <p>We build an object-centric 3D representation with off-the-shelf reconstruction and segmentation models, once per scene and before any question is known.</p>
+  <figure>
+    <img src="assets/pipeline.webp" width="2000" height="809" loading="lazy" alt="Pipeline: frames, geometry from Pi3X, detection with SAM 3, lifting, association across views, and boxes with the room footprint.">
+    <figcaption><b>Building a scene-level 3D representation from images.</b> Given video frames or an image set (1), Pi3X reconstructs metric 3D points and camera poses (2). SAM 3 segments the frames, prompted with a fixed vocabulary and with object names from captions of the frames (3). We lift the masks to 3D (4), associate observations across views into objects (5), and fit metric boxes (6). The list also gives the floor area. The VLM receives the list as text, together with the frames. Snowflakes mark off-the-shelf models that we do not fine-tune.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Results</h2>
+  <p>Given to the VLM alongside the original frames, the list significantly improves accuracy on four spatial benchmarks, without fine-tuning any model.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Benchmark</th><th>Video only</th><th>+ our list</th><th>Gain</th></tr></thead>
+      <tbody>
+        <tr><td>VSI-Bench</td><td>67.5</td><td><b>73.6</b></td><td>6.0</td></tr>
+        <tr><td>VSI-Bench-Debiased</td><td>65.3</td><td><b>71.6</b></td><td>6.3</td></tr>
+        <tr><td>MMSI-Bench</td><td>64.1</td><td><b>72.2</b></td><td>8.1</td></tr>
+        <tr><td>SPBench-MV</td><td>72.8</td><td><b>78.0</b></td><td>5.2</td></tr>
+        <tr><td>MindCube-Tiny</td><td>92.4</td><td><b>94.3</b></td><td>1.9<sup>&deg;</sup></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:8px;font-size:15px;color:var(--mute)"><b style="color:var(--body)">Results on five benchmarks.</b> Accuracy (%) on the full test sets, Gemini 3.8 Flash with the same frames, without and with our list (Table 1 of the paper). <sup>&deg;</sup>Not statistically significant.</p>
+  <figure>
+    <img src="assets/examples.webp" width="2000" height="885" loading="lazy" alt="Examples from several benchmarks: two input images per question and our 3D representation on the reconstructed scene.">
+    <figcaption><b>Examples across benchmarks</b> (Gemini 3.8 Flash). Each panel shows two input images and our 3D representation visualized on the reconstructed scene. Objects referred to by the question are highlighted in blue; camera poses are also shown for image sets. In these selected examples, the VLM answers incorrectly from the images alone and correctly with our representation. Questions are shortened for display.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>What the list must get right</h2>
+  <p>In a controlled study, we introduce one type of error at a time into ground-truth lists to see which errors matter most to the VLM. Missing an object needed to answer a question costs the VLM two thirds of what the whole list adds. In contrast, adding unrelated objects barely affects its answers, although detection metrics count each of them as an error.</p>
+</section>
+
+<section id="bibtex">
+  <h2>Citation</h2>
+  <pre><button class="copy" type="button" id="copy">Copy</button><code id="bib">@article{kocour2026structured,
+  title   = {Structured 3D Scene Representations Improve VLM Spatial Reasoning},
+  author  = {Kocour, Simona and Chen, Yutong and Sattler, Torsten and Prokudin, Sergey and Tang, Siyu},
+  journal = {arXiv preprint arXiv:<span class="dash">XXXX.XXXXX</span>},
+  year    = {2026}
+}</code></pre>
+</section>
+
+<section>
+  <h2>Acknowledgments</h2>
+  <p>This work was supported by the Czech Science Foundation (GACR) EXPRO (grant no. 23-07973X), the Ministry of Education, Youth and Sports of the Czech Republic through the e-INFRA CZ (ID:90254), the Grant Agency of the Czech Technical University in Prague, grant No. SGS26/098/OHK3/1T/13. Yutong Chen is funded by a Google PhD Fellowship.</p>
+</section>
+</div>
+
+<div class="box" id="box" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure"><button type="button" aria-label="Close">&times;</button><div class="frame"><img alt=""></div><p></p></div>
+
+<script>
+{
+  const box = document.getElementById("box"), big = box.querySelector("img"), cap = box.querySelector("p");
+  const open = img => {
+    big.src = img.currentSrc || img.src; big.alt = img.alt;
+    const fc = img.closest("figure").querySelector("figcaption");
+    cap.textContent = fc ? fc.textContent.replace(/\s+/g, " ").trim() : "";
+    box.classList.remove("full"); box.hidden = false; box.querySelector("button").focus();
+  };
+  const close = () => { box.hidden = true; box.classList.remove("full"); };
+  document.querySelectorAll("figure img").forEach(img => {
+    img.tabIndex = 0;
+    img.addEventListener("click", () => open(img));
+    img.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); open(img); } });
+  });
+  big.addEventListener("click", e => { e.stopPropagation(); box.classList.toggle("full"); });
+  box.addEventListener("click", close);
+  box.querySelector("button").addEventListener("click", close);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  const btn = document.getElementById("copy");
+  btn.addEventListener("click", () => {
+    const done = t => { btn.textContent = t; setTimeout(() => { btn.textContent = "Copy"; }, 1800); };
+    try { navigator.clipboard.writeText(document.getElementById("bib").innerText).then(() => done("Copied"), () => done("Select the text to copy")); }
+    catch (e) { done("Select the text to copy"); }
+  });
+}
+</script>
+</body>
+</html>
