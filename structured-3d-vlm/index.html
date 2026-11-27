@@ -10,38 +10,38 @@
 :root{--bg:#fff;--ink:#111;--body:#333;--mute:#666;--rule:#e5e5e5;--link:#1a5fb4}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--body);font:17px/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--body);font:15px/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
 a{color:var(--link);text-decoration:none}
 a:hover{text-decoration:underline}
 .page{max-width:860px;margin:0 auto;padding:40px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px))}
 header{text-align:center}
-h1{margin:0 0 20px;font-size:clamp(28px,4.4vw,40px);line-height:1.15;font-weight:700;color:var(--ink);letter-spacing:-.01em}
-.authors{margin:0 0 6px;font-size:18px;color:var(--ink)}
+h1{margin:0 0 18px;font-size:clamp(24px,3.4vw,32px);line-height:1.15;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.authors{margin:0 0 6px;font-size:16px;color:var(--ink)}
 .authors span{white-space:nowrap;margin:0 8px}
-.affil{margin:0;font-size:15px;line-height:1.55;color:var(--mute)}
+.affil{margin:0;font-size:13.5px;line-height:1.55;color:var(--mute)}
 .affil span{display:inline-block;margin:0 8px}
-.visit{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.visit{margin:6px 0 0;font-size:12.5px;color:var(--mute)}
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 36px;margin:26px 0 0;padding:0;list-style:none}
-.links a,.links .soon{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:64px;font-size:16px;font-weight:600;color:var(--ink)}
-.links svg{width:44px;height:44px;stroke:currentColor;fill:none;stroke-width:1.6}
+.links a,.links .soon{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:60px;font-size:14px;font-weight:600;color:var(--ink)}
+.links svg{width:36px;height:36px;stroke:currentColor;fill:none;stroke-width:1.6}
 .links .soon{color:#999;cursor:default}
-.links .soon small{font-weight:400;font-size:13px;margin-top:-4px}
-section{margin-top:40px}
-h2{margin:0 0 10px;font-size:24px;line-height:1.25;font-weight:700;color:var(--ink)}
+.links .soon small{font-weight:400;font-size:12px;margin-top:-4px}
+section{margin-top:34px}
+h2{margin:0 0 8px;font-size:20px;line-height:1.25;font-weight:700;color:var(--ink)}
 p{margin:0 0 12px}
-.tldr{font-size:19px;line-height:1.55;color:var(--ink)}
+.tldr{font-size:16.5px;line-height:1.55;color:var(--ink)}
 .just{text-align:justify;hyphens:auto}
 figure{margin:16px 0 0}
 figure img{display:block;width:100%;height:auto;cursor:zoom-in}
-figcaption{margin-top:8px;font-size:15px;line-height:1.55;color:var(--mute)}
+figcaption{margin-top:8px;font-size:13.5px;line-height:1.55;color:var(--mute)}
 figcaption b{color:var(--body)}
 .scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 th,td{padding:7px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
 thead th{border-bottom:2px solid var(--ink);color:var(--ink);font-weight:600}
 td b{color:var(--ink)}
-pre{position:relative;margin:0;padding:16px;overflow-x:auto;background:#f6f6f6;border:1px solid var(--rule);font:14px/1.55 Menlo,Consolas,monospace;color:var(--ink)}
+pre{position:relative;margin:0;padding:16px;overflow-x:auto;background:#f6f6f6;border:1px solid var(--rule);font:13px/1.55 Menlo,Consolas,monospace;color:var(--ink)}
 .copy{position:absolute;top:8px;right:8px;padding:4px 10px;border:1px solid #ccc;background:#fff;font:13px "Helvetica Neue",Arial,sans-serif;color:var(--body);cursor:pointer}
 .dash{border:1px dashed #999;padding:0 4px;color:var(--mute)}
 .box{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;background:rgba(0,0,0,.86)}
@@ -50,7 +50,7 @@ pre{position:relative;margin:0;padding:16px;overflow-x:auto;background:#f6f6f6;b
 .box.full img{max-width:none;max-height:none;cursor:zoom-out}
 .box p{max-width:860px;margin:0;font-size:14px;line-height:1.5;color:#ddd;text-align:center}
 .box button{position:absolute;top:12px;right:16px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:24px;cursor:pointer}
-@media(max-width:600px){.just{text-align:left}.links{gap:8px 22px}.links svg{width:38px;height:38px}table{font-size:13px}th,td{padding:6px 4px}th{white-space:normal}}
+@media(max-width:600px){.just{text-align:left}.links{gap:8px 22px}.links svg{width:32px;height:32px}table{font-size:13px}th,td{padding:6px 4px}th{white-space:normal}}
 </style>
 </head>
 <body>
@@ -109,7 +109,7 @@ pre{position:relative;margin:0;padding:16px;overflow-x:auto;background:#f6f6f6;b
       </tbody>
     </table>
   </div>
-  <p style="margin-top:8px;font-size:15px;color:var(--mute)"><b style="color:var(--body)">Results on five benchmarks.</b> Accuracy (%) on the full test sets, Gemini 3.8 Flash with the same frames, without and with our list (Table 1 of the paper). <sup>&deg;</sup>Not statistically significant.</p>
+  <p style="margin-top:8px;font-size:13.5px;color:var(--mute)"><b style="color:var(--body)">Results on five benchmarks.</b> Accuracy (%) on the full test sets, Gemini 3.8 Flash with the same frames, without and with our list (Table 1 of the paper). <sup>&deg;</sup>Not statistically significant.</p>
   <figure>
     <img src="assets/examples.webp" width="2000" height="885" loading="lazy" alt="Examples from several benchmarks: two input images per question and our 3D representation on the reconstructed scene.">
     <figcaption><b>Examples across benchmarks</b> (Gemini 3.8 Flash). Each panel shows two input images and our 3D representation visualized on the reconstructed scene. Objects referred to by the question are highlighted in blue; camera poses are also shown for image sets. In these selected examples, the VLM answers incorrectly from the images alone and correctly with our representation. Questions are shortened for display.</figcaption>
